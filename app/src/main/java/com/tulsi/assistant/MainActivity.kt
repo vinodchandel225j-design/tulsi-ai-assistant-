@@ -219,6 +219,16 @@ private fun HomeScreen(tasks: List<TaskItem>, completed: Int, onTasks: () -> Uni
     val pending = tasks.count { !it.done }
     LazyColumn(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item { Header("Your personal companion", "Good evening.", "I'm glad you're here. Let's make today count.") }
+                item {
+            Image(
+                painter = painterResource(id = R.drawable.tulsi_logo),
+                contentDescription = "Tulsi AI companion",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(260.dp),
+                contentScale = ContentScale.Fit
+            )
+                }
         item {
             Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(22.dp)) {
                 Column(Modifier.fillMaxWidth().padding(18.dp)) {
