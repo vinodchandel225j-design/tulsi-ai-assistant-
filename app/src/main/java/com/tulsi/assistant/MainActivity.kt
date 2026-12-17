@@ -1,5 +1,7 @@
 package com.tulsi.assistant
-
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -322,6 +324,14 @@ private fun CompanionScreen(
 ) {
     Column(Modifier.fillMaxSize()) {
         Header("Your companion", "Talk to Tulsi", "Offline starter companion")
+        Image(
+    painter = painterResource(id = R.drawable.tulsi_logo),
+    contentDescription = "Tulsi official logo",
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(210.dp),
+    contentScale = ContentScale.Fit
+)
         LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             items(messages) { (sender, message) ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = if (sender == "You") Arrangement.End else Arrangement.Start) {
